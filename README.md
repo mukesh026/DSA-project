@@ -1,26 +1,70 @@
-## BUS TICKET RESERVATION SYSTEM
-### Introduction
-This code implements a bus ticket reservation system. It manages the schedules of buses traveling from one destination to another, storing their departure times. Users can then book or cancel tickets according to their requirements.
-### Features
-- Trip Management :Users can easily add, modify, and cancel bus trips, specifying essential details such as departure time, pick-up, and drop-off locations, and vehicle information.
+# Bus Ticket Reservation System
 
-- Ticket Booking: Passengers can book bus tickets by providing trip details, including pick-up and drop-off locations, departure time, and passenger information.
+## Introduction
+This project implements a **Bus Ticket Reservation System** in Python. It efficiently manages bus schedules and reservations using advanced data structures. The system allows users to view scheduled trips, book tickets, and cancel reservations. It effectively handles data for vehicles, trips, and passenger details, ensuring a smooth booking experience.
 
-- Cancellation: Passengers can cancel booked tickets if needed, with the system handling seat availability and updates accordingly.
+## Features
 
-- Ticket Details: Passengers can view details of their booked tickets, including trip information and passenger details.
+-   **Trip Management**: 
+    -   Add new bus trips with details like vehicle number, seating capacity, pick-up/drop-off locations, and departure time.
+    -   Organizes trips efficiently for quick access.
 
-- Data Persistence: The system maintains logs of trips and booked tickets, ensuring data integrity and providing a reliable record of transactions.
+-   **Search & View Trips**: 
+    -   Retrieve a list of available buses for a specific route (pick-up location) within a given time range.
+    -   Filter trips by destination.
 
-### Implementation
-- The system is implemented in Python and utilizes object-oriented programming principles. Key components include classes for managing vehicles, trips, locations, and transport services. Data structures like AVL trees are employed for efficient storage and retrieval of trip information. The system's modular architecture allows for easy extension and customization to meet specific requirements.
+-   **Ticket Booking**: 
+    -   Book tickets for a specific trip.
+    -   Captures passenger details (Name, Age, Gender).
+    -   Automatically updates booked seats and efficiently manages capacity.
 
-### Usage
-- First, we store the details of all the buses, including their vehicle number, seating capacity, pick-up location, drop location, and departure time, using the add_trip method.
-- Next, the user can retrieve a list of all buses operating from the location specified by the user within the time interval provided by the user via the show_trips method.
-- After viewing available trips, the user can proceed to book a ticket accordingly. Additionally, users have the option to cancel their ticket reservations.
-### Contributors
-- Chahat Baranwal
-- Bibek Bikash Sonowal
-- Mukesh Kumar
-- Shikhar Sonkar
+-   **Cancellation System**: 
+    -   Cancel booked tickets.
+    -   Updates seat availability immediately upon cancellation.
+
+-   **Data Persistence**: 
+    -   Maintains persistent logs for trips (`trip_log.txt`) and booked tickets (`ticket_log.txt`).
+    -   Automatically loads data on startup, ensuring no data loss between sessions.
+
+## Technical Implementation
+
+The system is built using **Object-Oriented Programming (OOP)** principles in Python.
+
+### Key Components:
+-   **Vehicle**: Manage vehicle attributes and their associated trips.
+-   **Trip**: specific journey details including route and passenger info.
+-   **Location**: Handles services available from a specific origin.
+-   **transportService**: Manages routes to specific destinations using AVL Trees.
+-   **AVLTree**: Used to store and sort trips based on **departure time**. This ensures that trip data is kept balanced and allows for potential `O(log n)` retrieval times.
+
+### Key Data Structures:
+-   **AVL Tree**: A self-balancing Binary Search Tree (BST) used to maintain trips sorted by time complexity of operations remains logarithmic with respect to the number of trips.
+
+## Getting Started
+
+### Prerequisites
+-   Python 3.x installed on your system.
+
+### How to Run
+1.  Ensure `avl_f.py` is in your working directory.
+2.  Run the script using Python:
+    ```bash
+    python avl_f.py
+    ```
+3.  Follow the on-screen interactive menu to:
+    -   Add trips
+    -   Show available trips
+    -   Book or Cancel tickets
+    -   View booking details
+
+## Usage Example
+1.  **Add a Trip**: Enter Option `1` and provide vehicle and route details.
+2.  **View Trips**: Enter Option `2` to see what buses are running from a location within a time window.
+3.  **Book Ticket**: Enter Option `3`, specify the trip and passenger details.
+4.  **Check Ticket**: Enter Option `5` to view details for a passenger.
+
+## Contributors
+-   Chahat Baranwal
+-   Bibek Bikash Sonowal
+-   Mukesh Kumar
+-   Shikhar Sonkar
